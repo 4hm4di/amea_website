@@ -187,7 +187,8 @@
         .then(function (data) {
           if (!data || data.result !== 'success') throw new Error((data && data.error) || 'Not saved');
           form.reset(); syncMineral(); if (t0) t0.value = String(Date.now());
-          show('ok', 'Enquiry sent. Our team will reply to the email address you gave.');
+          var ref = /^AMEA-[0-9]{6}-[A-Z0-9]{4}$/.test(data.ref || '') ? ' Your reference is <strong>' + data.ref + '</strong>.' : '';
+          show('ok', 'Enquiry sent. Our team will reply to the email address you gave.' + ref);
         })
         .catch(function () { show('error', ERR); })
         .then(function () { sending = false; submitBtn.disabled = false; submitBtn.removeAttribute('aria-busy'); labelEl.textContent = label; });
